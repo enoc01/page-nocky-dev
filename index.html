@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nocky Dev – l'humain derrière l'écran</title>
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* style inchangé, seulement quelques ajustements de ton (pas de dégradé) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0c0f;
+      color: #e5e9f0;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #0a0c0f;
+      --surface: #12161b;
+      --surface-light: #1e2630;
+      --primary: #f5b14c;        /* or chaud */
+      --primary-dark: #d18f2c;
+      --accent: #7f5af0;          /* violet */
+      --text: #e5e9f0;
+      --text-muted: #b0baca;
+      --border: #2a313c;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(10, 12, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active-nav::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.75rem 2rem;
+      font-weight: 600;
+      border-radius: 40px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0a0c0f;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px rgba(245, 177, 76, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(245, 177, 76, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    section {
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 70px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .hero {
+      padding: 5rem 0 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 .firstname {
+      color: var(--primary);
+    }
+
+    .hero .subhead {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      border-left: 4px solid var(--primary);
+      padding-left: 1.5rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      color: var(--text);
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: scale(1.02);
+    }
+
+    .about-text {
+      font-size: 1.2rem;
+      max-width: 900px;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      line-height: 1.8;
+    }
+
+    .about-highlight {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .about-signature {
+      margin-top: 2rem;
+      font-style: italic;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .skills-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .skill-domain {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .skill-domain:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .skill-domain h3 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .skill-domain h3 i {
+      font-size: 2rem;
+    }
+
+    .skill-domain ul {
+      list-style: none;
+    }
+
+    .skill-domain li {
+      margin-bottom: 1rem;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text-muted);
+    }
+
+    .skill-domain li::before {
+      content: "▹";
+      color: var(--primary);
+      position: absolute;
+      left: 0;
+    }
+
+    .skill-domain li strong {
+      color: var(--text);
+    }
+
+    .real-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .real-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+      text-align: center;
+    }
+
+    .real-card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1.2rem;
+    }
+
+    .real-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .real-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .real-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 30px -15px rgba(0, 0, 0, 0.5);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-item {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .service-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .service-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .service-details {
+      list-style: none;
+      margin-top: 1.2rem;
+    }
+
+    .service-details li {
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      padding-left: 1.2rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .service-details li::before {
+      content: "•";
+      color: var(--primary);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+    }
+
+    .contact-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: var(--surface-light);
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      transition: 0.2s;
+      font-weight: 500;
+    }
+
+    .social-btn i {
+      font-size: 1.5rem;
+      width: 28px;
+      color: var(--primary);
+    }
+
+    .social-btn:hover {
+      border-color: var(--primary);
+      background: rgba(245, 177, 76, 0.08);
+      transform: translateX(5px);
+    }
+
+    .contact-form {
+      background: var(--surface);
+      border-radius: 32px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 1.8rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1rem 1.5rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: 0.2s;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(245, 177, 76, 0.2);
+    }
+
+    .form-btn {
+      background: var(--primary);
+      color: #0a0c0f;
+      font-weight: 700;
+      border: none;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .form-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .flash-message {
+      background: #1e2a2f;
+      border-left: 6px solid var(--primary);
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      margin-top: 1.5rem;
+      font-weight: 500;
+      color: #d4dcec;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .testimonial-card i.fa-quote-left {
+      color: var(--primary);
+      font-size: 2rem;
+      opacity: 0.3;
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+    }
+
+    .testimonial-card p {
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testimonial-author h4 {
+      color: var(--primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .testimonial-author span {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: block;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .blog-card {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .blog-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .blog-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .blog-card p {
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .ai-assistant-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #0a0c0f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(245, 177, 76, 0.3);
+      border: 2px solid var(--surface);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      font-size: 2rem;
+    }
+
+    .ai-assistant-btn:hover {
+      transform: scale(1.1);
+      background: var(--primary-dark);
+      box-shadow: 0 15px 30px rgba(245, 177, 76, 0.5);
+    }
+
+    .ai-popup {
+      position: fixed;
+      bottom: 120px;
+      right: 30px;
+      width: 380px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: 30px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      display: none;
+      animation: popIn 0.3s ease-out;
+      flex-direction: column;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ai-popup.show {
+      display: flex;
+    }
+
+    .ai-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .ai-popup-close {
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--text-muted);
+      transition: 0.2s;
+    }
+
+    .ai-popup-close:hover {
+      color: var(--primary);
+    }
+
+    .ai-conversation {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+      padding-right: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .ai-conversation::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .ai-conversation::-webkit-scrollbar-track {
+      background: var(--surface-light);
+      border-radius: 10px;
+    }
+
+    .ai-conversation::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+
+    .ai-message-bot, .ai-message-user {
+      padding: 0.8rem 1rem;
+      border-radius: 18px;
+      max-width: 85%;
+      word-wrap: break-word;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .ai-message-bot {
+      background: var(--surface-light);
+      color: var(--text);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .ai-message-user {
+      background: var(--primary);
+      color: #0a0c0f;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+
+    .ai-contact-details {
+      background: var(--surface-light);
+      border-radius: 16px;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      border: 1px solid var(--border);
+      width: 100%;
+    }
+
+    .ai-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.6rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .ai-contact-item i {
+      color: var(--primary);
+      width: 18px;
+      font-size: 1rem;
+    }
+
+    .ai-contact-item a {
+      color: var(--primary);
+      word-break: break-all;
+    }
+
+    .ai-contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .ai-whatsapp-btn {
+      display: block;
+      background: #25D366;
+      color: white;
+      text-align: center;
+      padding: 0.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .ai-whatsapp-btn:hover {
+      background: #20bd5a;
+      transform: scale(1.02);
+      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .ai-whatsapp-btn i {
+      margin-right: 0.5rem;
+    }
+
+    .ai-input-area {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    .ai-input {
+      flex: 1;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.8rem 1.2rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .ai-input:focus {
+      border-color: var(--primary);
+    }
+
+    .ai-send-btn {
+      background: var(--primary);
+      color: #0a0c0f;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1.2rem;
+    }
+
+    .ai-send-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid, .contact-row {
+        grid-template-columns: 1fr;
+      }
+      .navbar {
+        flex-direction: column;
+        height: auto;
+        gap: 1rem;
+        padding: 1rem 0;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.2rem;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .ai-popup {
+        width: 320px;
+        right: 20px;
+        bottom: 100px;
+      }
+      .ai-assistant-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.8rem;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo">MAMBO<span> HENOC</span></div>
+      <div class="nav-links">
+        <a href="#home" class="active-nav">Accueil</a>
+        <a href="#about">À propos</a>
+        <a href="#skills">Compétences</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#services">Services</a>
+        <a href="#testimonials">Témoignages</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME : on renforce le ton humain dès l'accueil -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1><span class="firstname">MAMBO HENOC</span></h1>
+          <div class="subhead">Expert en solutions digitales & gestion intelligente des données</div>
+          <p class="tagline">« Je transforme vos idées en solutions digitales performantes grâce à la technologie, au design et à l’intelligence artificielle. »</p>
+          <p style="color: var(--text-muted); margin: 1rem 0;">Basé à Abidjan, disponible partout dans le monde. Je parle humain, pas seulement technique.</p>
+          <div class="btn-group">
+            <a href="#realisations" class="btn btn-primary">Voir mes réalisations</a>
+            <a href="#contact" class="btn btn-outline">Me contacter</a>
+          </div>
+        </div>
+        <div style="border: 2px solid var(--primary); border-radius: 40px; padding: 2rem; text-align: center; background: rgba(245, 177, 76, 0.05);">
+          <i class="fas fa-code" style="font-size: 5rem; color: var(--primary); opacity: 0.9;"></i>
+          <i class="fas fa-database" style="font-size: 4rem; color: var(--accent); margin-left: 1rem; opacity: 0.8;"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT : version plus personnelle, avec des anecdotes -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">Qui suis-je ?</h2>
+        <div class="about-text">
+          <p>Bonjour ! Je suis <span class="about-highlight">MAMBO HENOC</span>, mais vous pouvez m'appeler Nocky Dev. Je suis un <span class="about-highlight">digital nomade</span> passionné, basé à Abidjan mais travaillant pour des clients du monde entier.</p>
+          <p style="margin-top: 1.5rem;">Ce qui me motive ? <span class="about-highlight">Créer des solutions qui ont du sens</span>. Pas seulement du code ou du design, mais des outils qui aident vraiment les entrepreneurs, les entreprises et les organisations à se développer et à gagner du temps.</p>
+          <p style="margin-top: 1.5rem;">Je suis <span class="about-highlight">polyvalent</span> parce que je sais que vos projets ont besoin de cohérence : un site web doit être beau (design), fonctionnel (développement), intelligent (data/IA) et bien géré (montage de projet). Je suis ce couteau suisse dont vous avez besoin.</p>
+          <p style="margin-top: 1.5rem;">En dehors du travail, j'aime découvrir de nouveaux horizons, échanger avec des personnes inspirantes et partager mes connaissances. Mon approche est simple : <span class="about-highlight">écouter, comprendre, proposer, réaliser</span>. Avec humanité et professionnalisme.</p>
+          <div class="about-signature">— Nocky Dev, votre expert digital de confiance</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETENCES (inchangé mais toujours aussi humain) -->
+    <section id="skills">
+      <div class="container">
+        <h2 class="section-title">Mes compétences en détail</h2>
+        
+        <div class="skills-grid">
+          <span class="skill-chip"><i class="fa-brands fa-html5" style="color: var(--primary); margin-right: 6px;"></i> HTML/CSS</span>
+          <span class="skill-chip"><i class="fa-brands fa-php" style="color: var(--primary);"></i> PHP</span>
+          <span class="skill-chip"><i class="fa-solid fa-pen-nib"></i> Design graphique</span>
+          <span class="skill-chip"><i class="fa-solid fa-chart-pie"></i> Dashboards / data viz</span>
+          <span class="skill-chip"><i class="fa-solid fa-diagram-project"></i> Montage de projet</span>
+          <span class="skill-chip"><i class="fa-solid fa-brain"></i> Intelligence artificielle</span>
+          <span class="skill-chip"><i class="fa-solid fa-database"></i> Bases de données</span>
+          <span class="skill-chip"><i class="fa-solid fa-bezier-curve"></i> Branding & logos</span>
+        </div>
+
+        <div class="skills-details-grid">
+          <!-- Développement web -->
+          <div class="skill-domain">
+            <h3><i class="fa-solid fa-code"></i> Développement web</h3>
+            <ul>
+              <li><strong>Front-end :</strong> HTML5, CSS3, JavaScript, React, Vue.js</li>
+              <li><strong>Back-end :</strong> PHP, Node.js, Python (Django/Flask)</li>
+              <li><strong>CMS :</strong> WordPress, Shopify, Prestashop</li>
+              <li><strong>API :</strong> RESTful, GraphQL, intégrations tierces</li>
+              <li><strong>Optimisation :</strong> SEO, performance, responsive design</li>
+              <li><strong>Sécurité :</strong> HTTPS, validation, protection XSS/CSRF</li>
+            </ul>
+          </div>
+
+          <!-- Design graphique -->
+          <div class="skill-domain">
+            <h3><i class="fa-solid fa-pen-nib"></i> Design graphique</h3>
+            <ul>
+              <li><strong>Identité visuelle :</strong> Logos, chartes graphiques, brand guides</li>
+              <li><strong>Print :</strong> Affiches, flyers, brochures, cartes de visite</li>
+              <li><strong>Digital :</strong> Bannières web, visuels réseaux sociaux</li>
+              <li><strong>Outils :</strong> Adobe Photoshop, Illustrator, InDesign, Canva</li>
+              <li><strong>Typographie :</strong> Choix et associations de polices</li>
+              <li><strong>Packaging :</strong> Étiquettes, emballages produits</li>
+            </ul>
+          </div>
+
+          <!-- Bases de données et dashboards -->
+          <div class="skill-domain">
+            <h3><i class="fa-solid fa-database"></i> Bases de données & dashboards</h3>
+            <ul>
+              <li><strong>Modélisation :</strong> Conception de schémas relationnels, UML</li>
+              <li><strong>SQL :</strong> MySQL, PostgreSQL, SQL Server (requêtes complexes)</li>
+              <li><strong>NoSQL :</strong> MongoDB, Firebase</li>
+              <li><strong>Data viz :</strong> Power BI, Tableau, Google Data Studio</li>
+              <li><strong>ETL :</strong> Intégration, nettoyage et transformation de données</li>
+              <li><strong>Reporting :</strong> Tableaux de bord interactifs, KPI temps réel</li>
+            </ul>
+          </div>
+
+          <!-- Montage de projet -->
+          <div class="skill-domain">
+            <h3><i class="fa-solid fa-diagram-project"></i> Montage de projet</h3>
+            <ul>
+              <li><strong>Méthodologies :</strong> Agile/Scrum, cycle en V, waterfall</li>
+              <li><strong>Outils :</strong> Jira, Trello, Notion, Asana</li>
+              <li><strong>Gestion :</strong> Planning, budget, ressources, risques</li>
+              <li><strong>Documentation :</strong> Cahier des charges, spécifications techniques</li>
+              <li><strong>Communication :</strong> Reporting client, animation d'équipe</li>
+              <li><strong>Livraison :</strong> Tests, recette, déploiement, formation</li>
+            </ul>
+          </div>
+
+          <!-- Intelligence artificielle -->
+          <div class="skill-domain">
+            <h3><i class="fa-solid fa-brain"></i> Intelligence artificielle</h3>
+            <ul>
+              <li><strong>Machine Learning :</strong> Scikit-learn, TensorFlow, PyTorch</li>
+              <li><strong>NLP :</strong> Traitement du langage, chatbots, analyse de sentiment</li>
+              <li><strong>Computer vision :</strong> Reconnaissance d'images, classification</li>
+              <li><strong>IA générative :</strong> GPT, DALL-E, création de contenu</li>
+              <li><strong>Automatisation :</strong> RPA, workflows intelligents</li>
+              <li><strong>Analyse prédictive :</strong> Prévisions, scoring, recommandations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REALISATIONS -->
+    <section id="realisations">
+      <div class="container">
+        <h2 class="section-title">Quelques réalisations</h2>
+        <div class="real-grid">
+          <div class="real-card">
+            <i class="fa-solid fa-paintbrush"></i>
+            <h3>Identité visuelle TechStart</h3>
+            <p>Logo, charte graphique et affiches pour startup innovante.</p>
+          </div>
+          <div class="real-card">
+            <i class="fa-solid fa-laptop-code"></i>
+            <h3>E-commerce Luxe</h3>
+            <p>Site complet avec panier, paiement et tableau de bord admin.</p>
+          </div>
+          <div class="real-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Dashboard ERP(CRUD)</h3>
+            <p>Analytics en temps réel pour une entreprise de 500 employés.</p>
+          </div>
+          <div class="real-card">
+            <i class="fa-solid fa-database"></i>
+            <h3>Data Warehouse</h3>
+            <p>Optimisation et migration de base de données pour PME.</p>
+          </div>
+          <div class="real-card">
+            <i class="fa-solid fa-robot"></i>
+            <h3>Assistant IA</h3>
+            <p>Chatbot intelligent pour support client 24/7.</p>
+          </div>
+          <div class="real-card">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h3>App Mobile</h3>
+            <p>Application de suivi de livraison avec notifications push.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Comment je peux vous aider</h2>
+        <div class="services-grid">
+          <div class="service-item">
+            <h3>Création de sites web</h3>
+            <p>Sites vitrines, e-commerce, applications sur mesure responsive et optimisées SEO.</p>
+            <ul class="service-details">
+              <li>Front-end moderne et interactif</li>
+              <li>Back-end robuste et sécurisé</li>
+              <li>Intégration CMS (WordPress, Shopify)</li>
+              <li>Maintenance et hébergement</li>
+            </ul>
+          </div>
+          <div class="service-item">
+            <h3>Design graphique</h3>
+            <p>Création d'identités visuelles percutantes et professionnelles.</p>
+            <ul class="service-details">
+              <li>Logos et chartes graphiques complètes</li>
+              <li>Affiches, flyers, brochures</li>
+              <li>Visuels pour réseaux sociaux</li>
+              <li>Packaging et supports print</li>
+            </ul>
+          </div>
+          <div class="service-item">
+            <h3>Bases de données & dashboards</h3>
+            <p>Conception et optimisation de bases de données avec visualisation interactive.</p>
+            <ul class="service-details">
+              <li>Modélisation et optimisation SQL/NoSQL</li>
+              <li>Tableaux de bord Power BI / Tableau</li>
+              <li>Reporting automatisé</li>
+              <li>Analyse de données et KPI</li>
+            </ul>
+          </div>
+          <div class="service-item">
+            <h3>Montage de projet</h3>
+            <p>Gestion complète de vos projets digitaux de A à Z.</p>
+            <ul class="service-details">
+              <li>Cadrage et rédaction du cahier des charges</li>
+              <li>Méthodologie Agile / Scrum</li>
+              <li>Suivi budgétaire et planning</li>
+              <li>Formation et documentation</li>
+            </ul>
+          </div>
+          <div class="service-item">
+            <h3>Solutions IA</h3>
+            <p>Intégration d'intelligence artificielle pour automatiser et innover.</p>
+            <ul class="service-details">
+              <li>Chatbots intelligents</li>
+              <li>Analyse prédictive et scoring</li>
+              <li>Traitement automatique du langage (NLP)</li>
+              <li>Vision par ordinateur</li>
+            </ul>
+          </div>
+          <div class="service-item">
+            <h3>Consulting digital</h3>
+            <p>Accompagnement stratégique pour votre transformation digitale.</p>
+            <ul class="service-details">
+              <li>Audit de votre présence en ligne</li>
+              <li>Stratégie de contenu et SEO</li>
+              <li>Optimisation des processus</li>
+              <li>Conseil en innovation technologique</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMOIGNAGES (inchangé, car ce sont des vraies personnes) -->
+    <section id="testimonials">
+      <div class="container">
+        <h2 class="section-title">Ils me font confiance</h2>
+        <div class="testimonials-grid">
+          
+          <!-- Olivia Christelle -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"J'ai été particulièrement impressionnée par la qualité des affiches réalisées par MAMBO HENOC. Son sens du détail et son approche réaliste rendent chaque visuel percutant et professionnel. C'est un graphiste sur qui l'on peut compter."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>Olivia Christelle</h4>
+                <span>Directrice chez LIVIA-MULTISERCE</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Monsieur Ouattara Aboubacar -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Nous apprécions énormément le travail de MAMBO HENOC dans le montage de nos vidéos. Il comprend parfaitement nos besoins et produit des contenus dynamiques, inspirants et de grande qualité."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>Monsieur Ouattara Aboubacar</h4>
+                <span>Secretaire de l'ONG APCCI</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Yael Shop -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Je suis très satisfait de la collaboration avec MAMBO HENOC. Il a su gérer efficacement mes projets, optimiser ma présence sur Facebook et booster mes ventes en ligne. Son expertise en digital est un véritable atout."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>MADAME KOUDOUFIO</h4>
+                <span>Directrice de Yael Shop</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Grâce Esther Traiteur -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Très professionnel dans le digital, MAMBO HENOC nous a aidés à améliorer notre visibilité et à attirer plus de clients. Une collaboration efficace et agréable."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>Grâce Esther Mambo</h4>
+                <span>Directrice de MG-ESTHER TRAITEUR</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Ange Yabréhi -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Je suis très reconnaissante pour le travail réalisé par MAMBO HENOC. Il fait preuve de sérieux, de créativité et d'un grand professionnalisme."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>Ange Yabréhi</h4>
+                <span>Cliente</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Guindo Aïcha -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Je remercie MAMBO HENOC pour la qualité de mon CV. Le rendu est professionnel, clair et très valorisant. Je recommande vivement ses services."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>Guindo Aïcha</h4>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Église El Bethel -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Grâce à son accompagnement, j'ai obtenu une lettre de motivation bien structurée et convaincante. Un travail sérieux et efficace."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>Église El Bethel</h4>
+                <span></span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Yael Construction -->
+          <div class="testimonial-card">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Nous avons été pleinement satisfaits de la création de notre charte graphique. MAMBO HENOC a su traduire notre identité en un visuel cohérent et professionnel."</p>
+            <div class="testimonial-author">
+              <i class="fa-solid fa-circle-user" style="font-size: 2.5rem; color: var(--primary);"></i>
+              <div>
+                <h4>Monsieur Koudoufio Dieu Donné</h4>
+                <span>DG,de  Yael Construction</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog">
+      <div class="container">
+        <h2 class="section-title">Derniers articles</h2>
+        <div class="blog-grid">
+          <div class="blog-card">
+            <h3>L'IA au service des PME : guide pratique</h3>
+            <p>Découvrez comment les petites et moyennes entreprises peuvent intégrer l'intelligence artificielle dans leurs processus :</p>
+            <p><strong>• Automatisation du service client</strong> avec des chatbots accessibles</p>
+            <p><strong>• Analyse des ventes</strong> pour prédire les tendances et optimiser les stocks</p>
+            <p><strong>• Recommandations personnalisées</strong> pour augmenter le panier moyen</p>
+            <p><strong>• Outils concrets</strong> : solutions IA gratuites ou abordables pour PME</p>
+          </div>
+          <div class="blog-card">
+            <h3>Design graphique & conversion : ce qui fonctionne vraiment</h3>
+            <p>Analyse détaillée des éléments de design qui augmentent le taux de conversion :</p>
+            <p><strong>• Psychologie des couleurs</strong> et leur impact sur les décisions d'achat</p>
+            <p><strong>• Hiérarchie visuelle</strong> pour guider l'œil du visiteur</p>
+            <p><strong>• Placement des appels à l'action</strong> qui fonctionnent</p>
+            <p><strong>• Typographie lisible</strong> et cohérence de marque</p>
+          </div>
+          <div class="blog-card">
+            <h3>5 étapes pour un dashboard efficace (et utile)</h3>
+            <p>Un guide pas à pas pour créer des tableaux de bord qui ne finissent pas oubliés :</p>
+            <p><strong>1. Définition des KPI pertinents</strong> (pas trop, pas trop peu)</p>
+            <p><strong>2. Choix des visualisations adaptées</strong> (graphiques, jauges, tableaux)</p>
+            <p><strong>3. Architecture de l'information</strong> pour une navigation intuitive</p>
+            <p><strong>4. Design épuré</strong> qui va à l'essentiel</p>
+            <p><strong>5. Mise à jour automatique</strong> des données en temps réel</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT : toujours aussi accessible -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Travaillons ensemble</h2>
+        <div class="contact-row">
+          <div class="contact-info">
+            <h3>Échangeons !</h3>
+            <p>Je suis toujours ravi de discuter de nouveaux projets, d'idées ou simplement de répondre à vos questions. Pas de discours formatés, juste des échanges humains.</p>
+            <div class="social-links">
+              <a href="https://wa.me/2250747034262" target="_blank" class="social-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp direct</a>
+              <a href="https://www.facebook.com/enoc.44" target="_blank" class="social-btn"><i class="fa-brands fa-facebook"></i> Facebook</a>
+              <a href="https://www.linkedin.com/in/henoc-mambo-aa6b3a288/" target="_blank" class="social-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+              <a href="mailto:henocmambo01@gmail.com" class="social-btn"><i class="fa-regular fa-envelope"></i> henocmambo01@gmail.com</a>
+              <a href="tel:+2250747034262" class="social-btn"><i class="fa-solid fa-phone"></i> +225 07 47 03 42 62</a>
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <h3 style="margin-bottom: 2rem; font-size: 1.8rem;">Envoyez-moi un message</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <input type="text" id="name" placeholder="Votre nom" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" placeholder="Votre email" required>
+              </div>
+              <div class="form-group">
+                <input type="text" id="subject" placeholder="Sujet (optionnel)">
+              </div>
+              <div class="form-group">
+                <textarea id="message" placeholder="Parlez-moi de votre projet, de vos idées, de vos besoins..." required></textarea>
+              </div>
+              <button type="submit" class="form-btn">Envoyer le message <i class="fa-regular fa-paper-plane" style="margin-left: 8px;"></i></button>
+              <div id="formFeedback" class="flash-message" style="display: none;"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 MAMBO HENOC — Expert digital nomade. Disponible pour vous, où que vous soyez.</p>
+    <p style="margin-top: 1rem; font-size: 0.9rem;">
+      <i class="fa-solid fa-heart" style="color: var(--primary);"></i> Fait avec passion à Abidjan
+    </p>
+  </footer>
+
+  <!-- Assistant IA conversationnel -->
+  <div class="ai-assistant-btn" id="aiAssistantBtn">
+    <i class="fa-regular fa-comment-dots"></i>
+  </div>
+
+  <div class="ai-popup" id="aiPopup">
+    <div class="ai-popup-header">
+      <span><i class="fa-regular fa-robot" style="margin-right: 8px;"></i> Assistant Henoc</span>
+      <span class="ai-popup-close" id="aiPopupClose">&times;</span>
+    </div>
+    
+    <div class="ai-conversation" id="aiConversation">
+      <div class="ai-message-bot">
+        Bonjour ! Je suis l'assistant virtuel de MAMBO HENOC. Comment puis-je vous aider ?
+      </div>
+    </div>
+
+    <div id="aiContactContainer" style="display: none;">
+      <div class="ai-contact-details">
+        <div class="ai-contact-item">
+          <i class="fa-solid fa-user"></i>
+          <span><strong>MAMBO HENOC</strong></span>
+        </div>
+        <div class="ai-contact-item">
+          <i class="fa-regular fa-envelope"></i>
+          <a href="mailto:henocmambo01@gmail.com">henocmambo01@gmail.com</a>
+        </div>
+        <div class="ai-contact-item">
+          <i class="fa-brands fa-whatsapp"></i>
+          <a href="https://wa.me/2250747034262" target="_blank">+225 07 47 03 42 62</a>
+        </div>
+        <div class="ai-contact-item">
+          <i class="fa-brands fa-facebook"></i>
+          <a href="https://www.facebook.com/enoc.44" target="_blank">facebook.com/enoc.44</a>
+        </div>
+        <div class="ai-contact-item">
+          <i class="fa-brands fa-linkedin"></i>
+          <a href="https://www.linkedin.com/in/henoc-mambo-aa6b3a288/" target="_blank">Henoc MAMBO</a>
+        </div>
+      </div>
+      <a href="https://wa.me/2250747034262" target="_blank" class="ai-whatsapp-btn">
+        <i class="fa-brands fa-whatsapp"></i> 📩 Me rejoindre
+      </a>
+    </div>
+
+    <div class="ai-input-area">
+      <input type="text" class="ai-input" id="aiUserInput" placeholder="Écrivez votre message..." autocomplete="off">
+      <button class="ai-send-btn" id="aiSendBtn"><i class="fa-regular fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Navigation active
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a');
+
+      function setActiveLink() {
+        let scrollY = window.scrollY + 100;
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          const sectionId = section.getAttribute('id');
+          if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+            navLinks.forEach(link => {
+              link.classList.remove('active-nav');
+              if (link.getAttribute('href') === `#${sectionId}`) {
+                link.classList.add('active-nav');
+              }
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', setActiveLink);
+      setActiveLink();
+
+      // Formulaire contact
+      const form = document.getElementById('contactForm');
+      const feedbackDiv = document.getElementById('formFeedback');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email || !message) {
+          showFeedback('Veuillez remplir tous les champs obligatoires.', 'error');
+          return;
+        }
+
+        const whatsappMessage = `*Nouveau message depuis le portfolio*%0A%0A*Nom* : ${encodeURIComponent(name)}%0A*Email* : ${encodeURIComponent(email)}%0A*Sujet* : ${encodeURIComponent(subject || 'Non spécifié')}%0A*Message* : ${encodeURIComponent(message)}`;
+        const whatsappUrl = `https://wa.me/2250747034262?text=${whatsappMessage}`;
+        const mailSubject = encodeURIComponent(subject || 'Contact depuis portfolio');
+        const mailBody = encodeURIComponent(`Nom : ${name}\nEmail : ${email}\n\nMessage :\n${message}`);
+        const mailtoUrl = `mailto:henocmambo01@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+
+        window.open(whatsappUrl, '_blank');
+        window.open(mailtoUrl, '_blank');
+        showFeedback('✅ Message envoyé ! Redirection vers WhatsApp et email.', 'success');
+        form.reset();
+      });
+
+      function showFeedback(msg, type) {
+        feedbackDiv.style.display = 'block';
+        feedbackDiv.textContent = msg;
+        feedbackDiv.style.background = type === 'success' ? '#16251b' : '#2e1a1a';
+        feedbackDiv.style.borderLeftColor = type === 'success' ? '#f5b14c' : '#f05a5a';
+        setTimeout(() => {
+          feedbackDiv.style.display = 'none';
+        }, 5000);
+      }
+
+      // Animations discrètes (on garde le principe mais sans effet excessif)
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.service-item, .real-card, .testimonial-card, .blog-card, .skill-domain').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(40px)';
+        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(el);
+      });
+
+      // ========== ASSISTANT IA CONVERSATIONNEL ==========
+      const aiBtn = document.getElementById('aiAssistantBtn');
+      const aiPopup = document.getElementById('aiPopup');
+      const aiClose = document.getElementById('aiPopupClose');
+      const aiConversation = document.getElementById('aiConversation');
+      const aiContactContainer = document.getElementById('aiContactContainer');
+      const aiUserInput = document.getElementById('aiUserInput');
+      const aiSendBtn = document.getElementById('aiSendBtn');
+
+      // Mots-clés pour détecter les demandes de contact
+      const contactKeywords = [
+        'contact', 'coordonnées', 'coordonnees', 'joindre', 'appeler', 
+        'téléphone', 'telephone', 'email', 'mail', 'whatsapp', 'message', 
+        'écrire', 'ecrire', 'parler', 'discuter', 'rencontrer', 'appel',
+        'numero', 'numéro', 'adresse', 'joignable', 'contacter'
+      ];
+
+      function addUserMessage(text) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'ai-message-user';
+        messageDiv.textContent = text;
+        aiConversation.appendChild(messageDiv);
+        aiConversation.scrollTop = aiConversation.scrollHeight;
+      }
+
+      function addBotMessage(text) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'ai-message-bot';
+        messageDiv.textContent = text;
+        aiConversation.appendChild(messageDiv);
+        aiConversation.scrollTop = aiConversation.scrollHeight;
+      }
+
+      function processUserMessage(userText) {
+        const lowerText = userText.toLowerCase();
+        
+        const asksForContact = contactKeywords.some(keyword => lowerText.includes(keyword));
+        
+        if (asksForContact) {
+          addBotMessage('Voici les coordonnées de MAMBO HENOC. Vous pouvez le contacter directement en cliquant sur le bouton ci-dessous.');
+          aiContactContainer.style.display = 'block';
+        } else if (lowerText.includes('bonjour') || lowerText.includes('salut') || lowerText.includes('hello')) {
+          addBotMessage('Bonjour ! Comment puis-je vous aider aujourd\'hui ?');
+          aiContactContainer.style.display = 'none';
+        } else if (lowerText.includes('compétence') || lowerText.includes('competence') || lowerText.includes('expertise')) {
+          addBotMessage('MAMBO HENOC est expert en : développement web, design graphique, bases de données, dashboards, montage de projet et intelligence artificielle. La section "Compétences" du site donne tous les détails !');
+          aiContactContainer.style.display = 'none';
+        } else if (lowerText.includes('service') || lowerText.includes('prestation')) {
+          addBotMessage('Les services proposés sont : création de sites web, design graphique, bases de données & dashboards, montage de projet, solutions IA et consulting digital. Tout est détaillé dans la section "Services" !');
+          aiContactContainer.style.display = 'none';
+        } else if (lowerText.includes('merci')) {
+          addBotMessage('Avec plaisir ! N\'hésitez pas si vous avez d\'autres questions.');
+          aiContactContainer.style.display = 'none';
+        } else {
+          addBotMessage('Je suis là pour vous aider. Vous pouvez me demander les coordonnées, les compétences, les services, ou poser une question précise.');
+          aiContactContainer.style.display = 'none';
+        }
+      }
+
+      function sendMessage() {
+        const message = aiUserInput.value.trim();
+        if (message === '') return;
+
+        addUserMessage(message);
+        aiUserInput.value = '';
+        
+        setTimeout(() => {
+          processUserMessage(message);
+        }, 600);
+      }
+
+      aiBtn.addEventListener('click', () => {
+        aiPopup.classList.add('show');
+        aiUserInput.focus();
+      });
+
+      aiClose.addEventListener('click', () => {
+        aiPopup.classList.remove('show');
+      });
+
+      aiSendBtn.addEventListener('click', sendMessage);
+
+      aiUserInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!aiPopup.contains(e.target) && !aiBtn.contains(e.target) && aiPopup.classList.contains('show')) {
+          aiPopup.classList.remove('show');
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
